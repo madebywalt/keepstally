@@ -1,0 +1,22 @@
+/* Generated from keeps-design 08316d9. Edit it in keeps-design, not here. */
+/* Keeps Design: product override template.
+   Load your product's copy AFTER the Keeps Design css files. Every rule in new.css, clean.css and
+   today.css reads these tokens and falls back to the Keeps look when a token is not set.
+   Set only what your product changes. Theme colours (--bg, --ink, --line, --btn, --in, --neg, ...)
+   are overridden the same way, in :root and in both dark blocks, as in clean.css. */
+:root {
+  /* Type */
+  --kd-font-sans: "Your Sans", system-ui, sans-serif;
+  --kd-font-display: "Your Display", system-ui, sans-serif;
+  --kd-font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* Corners. Square products set every step to 0 (keep --kd-r-pill for the pill track if wanted). */
+  --kd-r-xs: 6px; --kd-r-sm: 10px; --kd-r-md: 12px; --kd-r-base: 14px; --kd-r-lg: 16px; --kd-r-xl: 22px; --kd-r-pill: 999px;
+  /* Brand colours used inside rules (Keeps defaults shown) */
+  --kd-good: #1F7A4D; --kd-good-2: #2B7A54; --kd-good-on-dark: #8FE3B5; --kd-good-bg: #DFEEE4;
+  --kd-neg: #B42318; --kd-neg-bg: #FDE7E4; --kd-neg-deep: #3B1512; --kd-coral: #FF9B8F; --kd-coral-soft: #FFB3A1; --kd-coral-pale: #FFD2CC;
+  --kd-gold: #C9A227; --kd-gold-2: #F4D58A; --kd-due-bg: #FBF1DC; --kd-due-a16: rgba(226,186,92,.16);
+  --kd-ink: #111614; --kd-ink-dark-2: #3A423D; --kd-mute: #5F6662; --kd-line: #E4E4E0;
+  --kd-stone-1: #f2f1ed; --kd-stone-2: #D9D6CE; --kd-stone-3: #d8d6cf; --kd-stone-4: #9a9a94;
+  --kd-forest-deep: #14261E; --kd-forest-ink: #0B1F17; --kd-on-forest-mute: #B9C7BF; --kd-on-dark-a14: rgba(241,245,241,.14);
+  --kd-mint-a07: rgba(142,228,182,.07); --kd-mint-a14: rgba(142,228,182,.14); --kd-mint-a16: rgba(142,228,182,.16); --kd-scrim-dark: rgba(9,16,13,.35);
+}

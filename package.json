@@ -1,0 +1,16 @@
+{
+  "name": "keepstally",
+  "version": "0.1.0",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "description": "Keeps Tally: run a real estate fund. Investors, capital in and out, loans, and each building's pro forma next to what it really does.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "setup": "wrangler d1 migrations apply keepstally --remote && wrangler deploy",
+    "sample": "wrangler d1 execute keepstally --remote --file=d1/sample.sql",
+    "dev": "wrangler d1 migrations apply keepstally --local && wrangler d1 execute keepstally --local --file=d1/sample.sql && wrangler dev --var DEV_NO_AUTH:1",
+    "deploy": "wrangler d1 migrations apply keepstally --remote && wrangler deploy"
+  },
+  "devDependencies": { "wrangler": "^4.0.0" }
+}

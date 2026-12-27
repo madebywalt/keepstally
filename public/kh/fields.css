@@ -1,0 +1,43 @@
+/* Generated from keeps-design d473627. Edit it in keeps-design, not here. */
+/* Keeps Design: shared field look. Drop-downs, text fields, text areas and
+   buttons without a class get one base look. Written with :where(), so it weighs no more than a bare element and
+   every existing class rule still wins. 42px tall, 1px edge, 12px corners, tile fill, 15px text, arrow at right 16px.
+   Hover darkens the edge; keyboard focus: 2px ink outline, 1px gap; disabled text 50% ink.
+   Never use the background shorthand on a select: it removes the arrow. Use background-color.
+   Tokens: a product's --line-2, --tile, --ink, --ink-2 win; otherwise the kd- tokens. Link it after clean.css. */
+/* Drop-down arrow: our own chevron with room around it. */
+body select:not([multiple]):not([size]) {
+  -webkit-appearance: none; appearance: none;
+  padding-right: 44px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%238a8a85' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 16px center; background-size: 12px 8px;
+}
+
+/* Base look (weighs no more than a bare element; existing class rules win). */
+:where(body) select:where(:not([multiple]):not([size])) {
+  box-sizing: border-box; height: 42px; margin: 0; padding: 0 44px 0 14px;
+  border: 1px solid var(--line-2, var(--kd-line)); border-radius: var(--kd-r-md, 12px);
+  background-color: var(--tile, var(--kd-stone-1, #fff)); color: var(--ink, var(--kd-ink)); font: inherit; font-size: 15px; line-height: normal;
+  text-overflow: ellipsis; cursor: pointer;
+}
+:where(body) :where(input:not([type]), input[type="text"], input[type="email"], input[type="number"], input[type="tel"], input[type="search"], input[type="url"], input[type="password"], input[type="date"], input[type="time"], input[type="month"]) {
+  box-sizing: border-box; height: 42px; margin: 0; padding: 0 14px;
+  border: 1px solid var(--line-2, var(--kd-line)); border-radius: var(--kd-r-md, 12px);
+  background-color: var(--tile, var(--kd-stone-1, #fff)); color: var(--ink, var(--kd-ink)); font: inherit; font-size: 15px;
+}
+:where(body) textarea {
+  box-sizing: border-box; margin: 0; padding: 10px 14px;
+  border: 1px solid var(--line-2, var(--kd-line)); border-radius: var(--kd-r-md, 12px);
+  background-color: var(--tile, var(--kd-stone-1, #fff)); color: var(--ink, var(--kd-ink)); font: inherit; font-size: 15px;
+}
+:where(body) button:where(:not([class])) {
+  box-sizing: border-box; height: 42px; padding: 0 18px; border: 1px solid var(--line-2, var(--kd-line)); border-radius: var(--kd-r-pill, 999px);
+  background-color: var(--tile, var(--kd-stone-1, #fff)); color: var(--ink, var(--kd-ink)); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer;
+}
+
+/* States: these apply to every drop-down. */
+body select:not([multiple]):not([size]):hover:not(:disabled) { border-color: var(--ink-2, var(--kd-mute)); }
+body select:not([multiple]):not([size]):focus-visible { outline: 2px solid var(--ink, var(--kd-ink)); outline-offset: 1px; }
+body select:not([multiple]):not([size]):disabled { color: color-mix(in srgb, var(--ink, var(--kd-ink)) 50%, transparent); cursor: default; }
+:where(body) :where(input, textarea):focus-visible { outline: 2px solid var(--ink, var(--kd-ink)); outline-offset: 1px; }
+:where(body) :where(input, textarea, button):disabled { cursor: default; }

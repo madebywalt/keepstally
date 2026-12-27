@@ -1,0 +1,54 @@
+# Every route an attacker could aim at another company. {fund} {bldg} {loan} {inv} {pos} {txn} {doc} {mail} {call} {log}
+# {user} {invite} are the VICTIM company's ids. Each line must answer 403 or 404 from the other company, Owner and Viewer.
+# A leading @2 means: only when the attacker is account 2 (the route only touches account 1's own connections).
+PUT /api/buildings/{bldg} {"name":"x","status":"stabilizing"}
+PUT /api/buildings/{bldg}/plan {"plan":{"units":[]}}
+PUT /api/buildings/{bldg}/actuals {"source":"manual","rows":[{"month":"2026-01","rent_collected":1}]}
+DELETE /api/buildings/{bldg}/actuals/2025-12
+POST /api/buildings {"id":"bldg-new-x","fund_id":"{fund}","name":"x","status":"research"}
+PUT /api/funds/{fund}/defaults {"a":{"vacancy":0.05}}
+PUT /api/funds/{fund}/terms {"terms":{}}
+POST /api/funds/{fund}/calls {"call_date":"2026-01-01","due_date":"2026-01-15","lines":[{"position_id":"{pos}","amount":5}]}
+PUT /api/loans/{loan} {"freq":"month"}
+PUT /api/loans/{loan}/balance {"balance":5,"as_of":"2026-01-01"}
+POST /api/loans {"id":"loan-new-x","building_id":"{bldg}"}
+PUT /api/investors/{inv} {"name":"x"}
+PUT /api/investors/{inv}/profile {"phone":"412 555 0100"}
+PUT /api/investors/{inv}/portal {"on":true}
+GET /api/investors/{inv}/portal-log
+POST /api/investors/{inv}/log {"kind":"note","on_date":"2026-01-01","text":"x"}
+PUT /api/log/{log} {"done":true}
+DELETE /api/log/{log}
+GET /api/portal-preview/{inv}
+POST /api/positions {"fund_id":"{fund}","investor_id":"{inv}","class":"A"}
+PUT /api/positions/{pos} {"class":"A"}
+POST /api/capital {"position_id":"{pos}","kind":"contribution","amount":5,"on_date":"2026-01-01","source":"x"}
+DELETE /api/capital/{txn}
+PUT /api/documents/{doc} {"shared":true}
+GET /api/documents/{doc}/file
+PUT /api/documents/{doc}/sign {"status":"sent"}
+POST /api/documents/{doc}/signed {}
+DELETE /api/documents/{doc}
+POST /api/emails {"fund_id":"{fund}","investor_ids":["{inv}"],"subject":"s","body":"b"}
+POST /api/emails/{mail}/send
+DELETE /api/emails/{mail}
+DELETE /api/calls/{call}
+PUT /api/people/{user}/perms {"loan_balances":true}
+PUT /api/people/{user} {"role":"viewer"}
+DELETE /api/people/{user}
+POST /api/people/invites/{invite}/send
+DELETE /api/people/invites/{invite}
+POST /api/admin/invites/{invite}/send
+DELETE /api/admin/invites/{invite}
+POST /api/admin/accounts {"name":"x","owner_email":"x@example.com"}
+@2 POST /api/sync/keeps-house
+@2 POST /api/sync/repairs
+@2 GET /api/keeps-house/compare
+@2 GET /api/keeps-house/status
+# Guessed and sequential ids in paths
+GET /api/documents/00000001/file
+GET /api/documents/doc-one-00002/file
+GET /api/portal-preview/00000001
+DELETE /api/capital/1
+PUT /api/funds/{fund}/terms {"terms":{"version":2,"source":"x","unit_price":1000,"classes":[{"code":"GP","name":"GP","kind":"gp"}],"tiers":[{"type":"split","classes":["GP"],"lp_share":1}]}}
+POST /api/positions {"fund_id":"{fund}","investor_id":"{inv}","class":"GP"}

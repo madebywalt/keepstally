@@ -1,0 +1,42 @@
+/* Generated from keeps-design 08316d9. Edit it in keeps-design, not here. */
+/* Keeps Design: grouped control. Page sections and small switches use ONE control:
+   a grey track, the current choice a raised pill that glides. No rows of separate pills.
+   Markup: <div class="kd-seg" role="tablist|group" aria-label="..."> with <a aria-current="page"> or
+   <button aria-pressed|aria-selected|aria-checked="true"> items. js/kd-seg.js adds the gliding pill;
+   without it the current item still shows as a raised pill. Scoped: no global element rules. */
+:root {
+  --kd-seg-track: #ECECE8; --kd-seg-line: #E4E4E0; --kd-seg-pill: #FFFFFF; --kd-seg-ink: #6B716D; --kd-seg-ink-on: #111614;
+  --kd-seg-shadow: 0 1px 3px rgba(0,0,0,.10), 0 0 0 1px rgba(0,0,0,.04);
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --kd-seg-track: #111A16; --kd-seg-line: #1D2924; --kd-seg-pill: #34403A; --kd-seg-ink: #A1AEA7; --kd-seg-ink-on: #F1F5F1;
+  --kd-seg-shadow: 0 1px 3px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.06); } }
+:root[data-theme="dark"] {
+  --kd-seg-track: #111A16; --kd-seg-line: #1D2924; --kd-seg-pill: #34403A; --kd-seg-ink: #A1AEA7; --kd-seg-ink-on: #F1F5F1;
+  --kd-seg-shadow: 0 1px 3px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.06);
+}
+.kd-seg { position: relative; display: inline-flex; max-width: 100%; gap: 2px; padding: 4px; border-radius: var(--kd-r-pill, 999px);
+  background: var(--kd-seg-track); border: 1px solid var(--kd-seg-line); overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.kd-seg::-webkit-scrollbar { display: none; }
+.kd-seg > a, .kd-seg > button { position: relative; z-index: 1; flex: none; height: 36px; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 16px;
+  border: 0; border-radius: var(--kd-r-pill, 999px); background: transparent; color: var(--kd-seg-ink); font: inherit; font-size: 14px; font-weight: 500;
+  text-decoration: none; white-space: nowrap; cursor: pointer; }
+.kd-seg > a:hover, .kd-seg > button:hover { color: var(--kd-seg-ink-on); }
+/* Labels never move: every label reserves its bold width (kd-seg.js sets data-kd-label). */
+.kd-seg > a::after, .kd-seg > button::after { content: attr(data-kd-label); font-weight: 600; height: 0; overflow: hidden; visibility: hidden; pointer-events: none; user-select: none; speak: never; }
+/* Keyboard: the standard focus ring, drawn inside the track so the scroll edge never clips it. */
+.kd-seg > a:focus-visible, .kd-seg > button:focus-visible { outline: 2px solid var(--focus, var(--kd-seg-ink-on)); outline-offset: -2px; }
+.kd-seg > [aria-current="page"], .kd-seg > [aria-pressed="true"], .kd-seg > [aria-selected="true"], .kd-seg > [aria-checked="true"] {
+  background: var(--kd-seg-pill); color: var(--kd-seg-ink-on); font-weight: 600; box-shadow: var(--kd-seg-shadow); }
+.kd-seg.kd-sm > a, .kd-seg.kd-sm > button { height: 30px; padding: 0 12px; font-size: 12.5px; }
+/* Gliding pill (added by js/kd-seg.js) */
+.kd-seg > .kd-glide { position: absolute; left: 0; top: 0; z-index: 0; border-radius: var(--kd-r-pill, 999px); background: var(--kd-seg-pill);
+  box-shadow: var(--kd-seg-shadow); pointer-events: none;
+  transition: transform 260ms cubic-bezier(.2,.8,.2,1), width 260ms cubic-bezier(.2,.8,.2,1), height 260ms cubic-bezier(.2,.8,.2,1); }
+.kd-seg.kd-glided > [aria-current="page"], .kd-seg.kd-glided > [aria-pressed="true"], .kd-seg.kd-glided > [aria-selected="true"], .kd-seg.kd-glided > [aria-checked="true"] {
+  background: transparent; box-shadow: none; }
+/* Phone: a fade marks a cut edge */
+.kd-seg.kd-cut-r { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); }
+.kd-seg.kd-cut-l { -webkit-mask-image: linear-gradient(90deg, transparent, #000 28px); mask-image: linear-gradient(90deg, transparent, #000 28px); }
+.kd-seg.kd-cut-l.kd-cut-r { -webkit-mask-image: linear-gradient(90deg, transparent, #000 28px, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, transparent, #000 28px, #000 calc(100% - 28px), transparent); }
+@media (prefers-reduced-motion: reduce) { .kd-seg > .kd-glide { transition: opacity 120ms linear; } }

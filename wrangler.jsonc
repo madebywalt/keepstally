@@ -1,0 +1,38 @@
+{
+  // Keeps Tally on Cloudflare Workers + D1. Fill in every value marked <...> (see README.md).
+  "name": "keepstally",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-10-01",
+  "compatibility_flags": ["global_fetch_strictly_public"],
+  "assets": { "directory": "./public", "binding": "ASSETS", "not_found_handling": "404-page", "run_worker_first": true },
+  "d1_databases": [
+    // Keeps Tally's own data. Create with: npx wrangler d1 create keepstally
+    { "binding": "DB", "database_name": "keepstally", "database_id": "<your D1 database id>", "migrations_dir": "migrations" }
+    // Optional, read only: a Keeps House database for the nightly actuals sync (src/sync.js). Leave it out if you don't run Keeps House.
+    // { "binding": "KH", "database_name": "<your Keeps House database>", "database_id": "<its id>", "migrations_dir": "migrations-none" }
+  ],
+  // Investor documents (files only; their details live in D1). Create with: npx wrangler kv namespace create DOCS
+  "kv_namespaces": [{ "binding": "DOCS", "id": "<your KV namespace id>" }],
+  "vars": {
+    // Sign-in: your team signs in with a one-time code sent to their email (Resend). Put the first Owner's email in the
+    // secret OWNER_EMAILS (comma-separated): that person can sign in to the empty install and becomes its first Owner.
+    // Email: the secret RESEND_API_KEY, and the address it sends from.
+    "MAIL_FROM": "Keeps Tally <hello@<your-domain>>",
+    "MAIL_REPLY_TO": "hello@<your-domain>",
+    // Your investors' portal address (its own sign-in by emailed code). Point it at this Worker in "routes" below.
+    "PORTAL_HOST": "<investors.your-domain>",
+    // Keeps Watch sign-in (the hosted Keeps sign-in). Off when you run Keeps Tally on your own.
+    "KEEPS_WATCH": "off"
+    // Optional: KEEPS_HOUSE_URL plus the secret KEEPS_HOUSE_KEY to read actuals from your Keeps House.
+  },
+  // Your own addresses: uncomment and fill in. Until then the app runs on its workers.dev address.
+  // "routes": [
+  //   { "pattern": "<app.your-domain>", "custom_domain": true },
+  //   { "pattern": "<investors.your-domain>", "custom_domain": true }
+  // ],
+  "observability": { "enabled": true },
+  // Nightly sync (only does something when a Keeps House connection is set).
+  "triggers": { "crons": ["17 8 * * *"] },
+  "workers_dev": true,
+  "preview_urls": false
+}

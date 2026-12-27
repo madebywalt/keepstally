@@ -1,0 +1,15 @@
+Keeps Tally
+Copyright (C) 2026 Swamp Kitten LLC
+
+This program is free software: you can redistribute it and/or modify it under the terms of the GNU Affero General Public License as published by the Free Software Foundation, version 3.
+This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the LICENSE file for details.
+
+Other people's work included here:
+
+- public/vendor/xlsx.mini.min.js is SheetJS Community Edition 0.18.5, Copyright (C) 2012-present SheetJS LLC, Apache License 2.0 (https://www.apache.org/licenses/LICENSE-2.0).
+- public/fonts/bricolage-*.woff2 are Bricolage Grotesque, Copyright 2022 The Bricolage Grotesque Project Authors, SIL Open Font License 1.1 (https://openfontlicense.org).
+- The pages also load Bricolage Grotesque and Geist from Google Fonts. Geist is Copyright 2023 Vercel, SIL Open Font License 1.1.
+- public/kh/ (styles and small scripts) comes from Keeps House and Keeps Design, Copyright (C) 2026 Swamp Kitten LLC, AGPL-3.0.
+- public/kw/ (the Keeps Watch sign-in form, used only when KEEPS_WATCH is on) is Copyright (C) 2026 Swamp Kitten LLC, AGPL-3.0.
+
+All names, companies, funds, buildings, investors and figures in d1/sample.sql, public/sample.js, samples/ and test/ are made up (SAMPLE).

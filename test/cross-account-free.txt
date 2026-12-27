@@ -1,0 +1,33 @@
+# Routes with no other company's id in them, and why they can't reach another company. test/cross-account.sh fails when
+# the router has a route that is in neither this file nor cross-account-routes.txt.
+GET ^/api/data$ | returns only the signed-in account's rows; the test checks it holds none of the other company's markers
+GET ^/api/session$ | the signed-in person only; checked for markers too
+GET ^/auth/api/config$ | public sign-in settings, no data
+GET ^/auth/api/invite/([a-f0-9]{64})$ | a 64-hex invite token; the test tries the other company's unsent invite shape and a guessed token
+POST ^/auth/api/code$ | emails a code to the address typed; answers the same whether or not it exists
+POST ^/auth/api/verify$ | needs the emailed code
+POST ^/auth/api/keepswatch$ | needs a Keeps Watch pass
+POST ^/auth/api/signout$ | ends the caller's own session
+POST ^/api/funds$ | creates in the signed-in account; the test sends account_id of the other company in the body and checks it is ignored
+POST ^/api/investors$ | same: the body's account_id is ignored (checked)
+POST ^/api/documents$ | upload into the caller's account under doc/<own id>/ (multipart; fund_id of the other company is tried below)
+POST ^/api/people/invites$ | invites into the caller's own account
+PUT ^/api/settings/call\-notices$ | the caller's own setting
+GET ^/portal/api/me$ | the portal investor's own payload; checked for the other company's markers
+GET ^/portal/api/doc/([A-Za-z0-9-]{8,80})$ | tried below with the other company's document id
+POST ^/portal/api/code$ | emails a portal code to the address typed; same answer either way
+POST ^/portal/api/verify$ | needs the emailed code
+POST ^/portal/api/signout$ | ends the caller's own portal session
+GET ^/api/export$ | the Owner's download of their own account only; checked for the other company's markers
+PUT ^/api/settings/company$ | changes the signed-in account's own name and contact details
+POST ^/api/settings/logo$ | stores the signed-in account's own logo under logo/<own id>
+DELETE ^/api/settings/logo$ | removes the signed-in account's own logo
+GET ^/api/settings/logo$ | serves the signed-in account's own logo; checked for the other company's logo marker
+PUT ^/api/me$ | changes the signed-in person's own name
+GET ^/api/billing$ | the signed-in account's own plan state
+POST ^/api/account/close$ | closes the signed-in account only (Owner; account 1 can't be closed); test/new-account.sh proves it
+POST ^/provision/api/accounts$ | server to server from the sign-up service, with SIGNUP_SECRET; no session, no other company's data in the answer
+PUT ^/provision/api/accounts/([A-Za-z0-9_.:-]{1,120})/billing$ | server to server with SIGNUP_SECRET, keyed by the sign-up service's own ref
+POST ^/api/k1$ | K-1 upload into the caller's own account under doc/<own id>/ (multipart, Owner only); the other company's fund and investor are tried in cross-account.sh and test/k1.sh
+PUT ^/api/settings/k1\-portal$ | the caller's own setting; refused while K1_PORTAL_ALLOWED is unset (test/k1.sh)
+PUT ^/api/settings/first\-run$ | the caller's own first-run guide state; account 1 gets 404 (checked in cross-account.sh)
